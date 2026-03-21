@@ -1,2 +1,7 @@
 ./GlossariesProcessor/translation_dictionary*
 **/.vscode/
+./selected/*
+TranslationRAG/chroma_db/
+TranslationRAG/output/
+**/__pycache__/
+*.pyc
