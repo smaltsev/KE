@@ -6,9 +6,15 @@ from langchain_ollama import ChatOllama
 from langchain_chroma import Chroma
 
 from config import (
-    OLLAMA_BASE_URL, LLM_MODEL, GLOSSARY_PATH,
+    OLLAMA_BASE_URL, LLM_MODEL, GLOSSARY_PATH, PROMPT_PATH,
     LANG_NAMES, TOP_K,
 )
+
+
+def _load_prompt_template() -> str:
+    """Загружает шаблон промпта из файла."""
+    with open(PROMPT_PATH, "r", encoding="utf-8") as f:
+        return f.read()
 
 
 def _load_glossary_dict() -> dict[str, str]:
@@ -39,7 +45,7 @@ def _build_prompt(
     context_chunks: list[str],
     glossary_terms: str,
 ) -> str:
-    """Формирует промпт для LLM."""
+    """Формирует промпт из шаблона prompt.txt."""
     src_name = LANG_NAMES[source_lang]
     tgt_name = LANG_NAMES[target_lang]
 
@@ -47,27 +53,16 @@ def _build_prompt(
 
     glossary_block = ""
     if glossary_terms:
-        glossary_block = f"""
-GLOSSARY (use these translations for the listed terms):
-{glossary_terms}
-"""
+        glossary_block = f"\nGLOSSARY (use these translations for the listed terms):\n{glossary_terms}\n"
 
-    return f"""You are a professional translator specializing in commercial and technical documents.
-Translate the following text from {src_name} to {tgt_name}.
-
-RULES:
-- Preserve the original formatting and structure.
-- Use the provided reference context and glossary for domain-specific terminology.
-- If a term appears in the glossary, use the glossary translation.
-- Do NOT add explanations or notes — output ONLY the translation.
-
-REFERENCE CONTEXT (similar documents for terminology reference):
-{context_block}
-{glossary_block}
-TEXT TO TRANSLATE:
-{source_text}
-
-TRANSLATION:"""
+    template = _load_prompt_template()
+    return template.format(
+        src_lang=src_name,
+        tgt_lang=tgt_name,
+        context=context_block,
+        glossary=glossary_block,
+        text=source_text,
+    )
 
 
 def _translate_chunk(
@@ -75,7 +70,6 @@ def _translate_chunk(
     source_lang: str,
     target_lang: str,
     vectorstore: Chroma,
-    llm: ChatOllama,
     glossary: dict[str, str],
 ) -> str:
     """Переводит один фрагмент текста с RAG-контекстом."""
@@ -87,11 +81,10 @@ def _translate_chunk(
     )
     relevant_docs = retriever.invoke(chunk[:500])
 
-    # Ограничиваем суммарный размер контекста (~2000 символов),
-    # чтобы промпт не раздувался и модель не тормозила
+    # Ограничиваем суммарный размер контекста (~500 символов)
     context_chunks = []
     context_len = 0
-    max_context = 2000
+    max_context = 500
     for doc in relevant_docs:
         text = doc.page_content
         if context_len + len(text) > max_context:
@@ -102,11 +95,25 @@ def _translate_chunk(
         context_chunks.append(text)
         context_len += len(text)
 
-    glossary_terms = _find_relevant_terms(chunk, glossary, max_terms=15)
+    glossary_terms = _find_relevant_terms(chunk, glossary, max_terms=5)
     prompt = _build_prompt(chunk, source_lang, target_lang, context_chunks, glossary_terms)
 
+    # Дебаг: размер промпта
+    print(f"  [DEBUG] prompt: {len(prompt)} chars, context: {context_len} chars, "
+          f"rag_chunks: {len(context_chunks)}, glossary_terms: {len(glossary_terms.splitlines())}")
+    print(f"  [DEBUG] INPUT: {chunk[:100]}...")
+
+    # Свежий экземпляр LLM на каждый вызов — чтобы не накапливалась история
+    llm = ChatOllama(
+        model=LLM_MODEL,
+        base_url=OLLAMA_BASE_URL,
+        temperature=0.1,
+    )
     response = llm.invoke(prompt)
-    return response.content.strip()
+    result = response.content.strip()
+
+    print(f"  [DEBUG] OUTPUT ({len(result)} chars): {result[:100]}...")
+    return result
 
 
 def translate_text(
@@ -122,22 +129,17 @@ def translate_text(
     from langchain_text_splitters import RecursiveCharacterTextSplitter
     from config import TRANSLATE_CHUNK_SIZE, TRANSLATE_CHUNK_OVERLAP
 
-    llm = ChatOllama(
-        model=LLM_MODEL,
-        base_url=OLLAMA_BASE_URL,
-        temperature=0.1,
-    )
     glossary = _load_glossary_dict()
 
     # Если текст короткий — переводим целиком
     if len(text) <= TRANSLATE_CHUNK_SIZE:
-        return _translate_chunk(text, source_lang, target_lang, vectorstore, llm, glossary)
+        return _translate_chunk(text, source_lang, target_lang, vectorstore, glossary)
 
     # Разбиваем на фрагменты по абзацам / предложениям
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=TRANSLATE_CHUNK_SIZE,
         chunk_overlap=TRANSLATE_CHUNK_OVERLAP,
-        separators=["\n\n", "\n", ". ", " "],
+        separators=["\n\n", "\n", ". ", "! ", "? ", "; ", " "],
     )
     chunks = splitter.split_text(text)
     print(f"[INFO] Текст разбит на {len(chunks)} фрагментов для перевода")
@@ -148,7 +150,7 @@ def translate_text(
     total_time = 0
     for i, chunk in enumerate(chunks, 1):
         t0 = time.time()
-        part = _translate_chunk(chunk, source_lang, target_lang, vectorstore, llm, glossary)
+        part = _translate_chunk(chunk, source_lang, target_lang, vectorstore, glossary)
         dt = time.time() - t0
         total_time += dt
         avg = total_time / i
