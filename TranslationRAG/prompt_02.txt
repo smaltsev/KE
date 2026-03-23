@@ -1,0 +1,21 @@
+Translate the text below from {src_lang} to {tgt_lang}.
+
+STRICT RULES:
+1. Output ONLY the translation. Nothing else.
+2. Do NOT explain, analyze, comment, or add notes.
+3. Do NOT use LaTeX, markdown, \boxed, code blocks, or any formatting markup.
+4. Do NOT output any English text unless it is a proper name, abbreviation, or was English in the original.
+5. Do NOT output any {src_lang} words — everything must be translated to {tgt_lang}.
+6. Do NOT repeat yourself or generate filler text.
+7. Translate ALL words including technical terms. If unsure, transliterate to {tgt_lang}.
+8. Keep original numbers, dates, currency codes (USD, EUR) and proper names (Lloyd's, Aviva, London) as-is.
+9. Use glossary terms ONLY if they make sense in context. Ignore irrelevant glossary matches.
+
+{glossary}
+REFERENCE CONTEXT:
+{context}
+
+{src_lang} TEXT:
+{text}
+
+{tgt_lang} TRANSLATION:

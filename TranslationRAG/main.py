@@ -53,16 +53,13 @@ def main():
     print("[INFO] Подготовка векторной базы...")
     vectorstore = get_or_create_vectorstore()
 
-    # Перевод
-    print("[INFO] Перевод...")
-    result = translate_text(source_text, source_lang, target_lang, vectorstore)
-
-    # Сохраняем результат рядом с исходным файлом
+    # Выходной файл рядом с исходным
     base, ext = os.path.splitext(filepath)
     out_path = f"{base}_{direction}.txt"
 
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(result)
+    # Перевод (результат дописывается в файл после каждого фрагмента)
+    print(f"[INFO] Перевод → {out_path}")
+    result = translate_text(source_text, source_lang, target_lang, vectorstore, out_path=out_path)
 
     print(f"[OK] Перевод сохранен: {out_path}")
     print("---")

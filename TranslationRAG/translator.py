@@ -121,10 +121,12 @@ def translate_text(
     source_lang: str,
     target_lang: str,
     vectorstore: Chroma,
+    out_path: str | None = None,
 ) -> str:
     """
     Переводит текст с использованием RAG.
     Длинные тексты разбиваются на фрагменты и переводятся последовательно.
+    Если указан out_path — дописывает результат после каждого фрагмента.
     """
     from langchain_text_splitters import RecursiveCharacterTextSplitter
     from config import TRANSLATE_CHUNK_SIZE, TRANSLATE_CHUNK_OVERLAP
@@ -133,7 +135,11 @@ def translate_text(
 
     # Если текст короткий — переводим целиком
     if len(text) <= TRANSLATE_CHUNK_SIZE:
-        return _translate_chunk(text, source_lang, target_lang, vectorstore, glossary)
+        result = _translate_chunk(text, source_lang, target_lang, vectorstore, glossary)
+        if out_path:
+            with open(out_path, "w", encoding="utf-8") as f:
+                f.write(result)
+        return result
 
     # Разбиваем на фрагменты по абзацам / предложениям
     splitter = RecursiveCharacterTextSplitter(
@@ -143,6 +149,11 @@ def translate_text(
     )
     chunks = splitter.split_text(text)
     print(f"[INFO] Текст разбит на {len(chunks)} фрагментов для перевода")
+
+    # Очищаем выходной файл перед началом
+    if out_path:
+        with open(out_path, "w", encoding="utf-8") as f:
+            pass
 
     import time
 
@@ -157,6 +168,13 @@ def translate_text(
         eta = avg * (len(chunks) - i)
         print(f"[INFO] Фрагмент {i}/{len(chunks)} — {dt:.1f}s (ср. {avg:.1f}s/фр, ~{eta:.0f}s осталось)")
         translated_parts.append(part)
+
+        # Дописываем в файл сразу
+        if out_path:
+            with open(out_path, "a", encoding="utf-8") as f:
+                if i > 1:
+                    f.write("\n\n")
+                f.write(part)
 
     print(f"[INFO] Перевод завершён за {total_time:.1f}s")
 
