@@ -1,0 +1,13 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+ctranslate2>=4.0
+transformers>=4.40
+sentencepiece
+faiss-cpu
+pyahocorasick
+numpy
+torch
+pyyaml
+httpx
+python-docx
+striprtf

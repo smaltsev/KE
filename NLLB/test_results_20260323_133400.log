@@ -1,0 +1,82 @@
+Test run: 2026-03-23T13:34:00.929891
+Target: http://localhost:9000
+
+============================================================
+HEALTH CHECK
+============================================================
+  status: ok
+  nllb_device: cuda
+  rag_enabled: False
+  rag_provider: None
+  dictionary_terms: 46491
+  faiss_vectors: 3005
+
+============================================================
+TRANSLATION TESTS
+============================================================
+--- RUS→ENG: простое предложение ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Договор купли-продажи нефтепродуктов
+  HTTP: 200
+  OUT: eng_Latn upstreamgотопление и вентиляция is the buying and selling of petroleum products отопление и вентиляция<unk>
+  ID:  f1c9837a-8d11-48ac-94bb-620b73efdd1b
+  TIME: 2.61s
+  STATUS: OK
+
+--- RUS→ENG: длинный текст ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Настоящий договор заключён между сторонами в целях обеспечения поставки оборудования для нефтегазовой отрасли. Все споры решаются в арбитражном суде города Астана.
+  HTTP: 200
+  OUT: eng_Latn This upstreamgотопление и вентиляцияor is concluded between the sTorro in order to ensure the supply of oboronuupstreamvAmerican Petroleum Institutea for petroleumgasотопление и вентиляцияo industry.All спуско-подъемные операцииers are settled in the архитектурные решения litigation court of the city of Astana.<unk>
+  ID:  2b7f3d82-7eef-465c-8c5d-a478b20729eb
+  TIME: 3.26s
+  STATUS: OK
+
+--- ENG→RUS: simple sentence ---
+  SRC_LANG: eng_Latn → TGT_LANG: rus_Cyrl
+  IN:  The annual environmental report was submitted to the committee.
+  HTTP: 200
+  OUT: rus_Cyrl Терм0000e air normalnon-upset end (нефть)al окружающую среду, отрицательное / положительное воздействие наal Responsible Contracts Engineerдроссель; впускное отверстие Waste activated sludge переводник , переходникMalleable Iron(Temperature Transmitter)Ex Dividend Top of... Thermale Certificate of OriginmMalleable Iron(Temperature Transmitter)eased edge.<unk>
+  ID:  6dbe85eb-0971-47ec-b863-b267f5f54dac
+  TIME: 3.13s
+  STATUS: OK
+
+--- RUS→KAZ: простое предложение ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: kaz_Cyrl
+  IN:  Республика Казахстан является унитарным государством с президентской формой правления.
+  HTTP: 200
+  OUT: kaz_Cyrl Қазақстан Республикасы - президенттік формадағы "ТЕРМ0002" құқықтарының бірлігі.
+  ID:  5d64337e-e39d-42c2-8ebc-64c913d09e10
+  TIME: 2.55s
+  STATUS: OK
+
+--- KAZ→RUS: қарапайым сөйлем ---
+  SRC_LANG: kaz_Cyrl → TGT_LANG: rus_Cyrl
+  IN:  Қазақстан Республикасы тәуелсіз мемлекет болып табылады.
+  HTTP: 200
+  OUT: rus_Cyrl Республика Казахстан является независимым государством.
+  ID:  a430fcff-ecf0-426e-ba36-198403fc73b2
+  TIME: 2.44s
+  STATUS: OK
+
+--- ENG→KAZ: simple sentence ---
+  SRC_LANG: eng_Latn → TGT_LANG: kaz_Cyrl
+  IN:  The project aims to improve water supply in rural areas.
+  HTTP: 200
+  OUT: kaz_Cyrl ТЕРМ0000e ТЕРМ0001 ТЕРМ0002 ТЕРМ0003 ТЕРМ0004 ТЕРМ0005 ТЕРМ0006 ТЕРМ0007 ТЕРМ0008 ТЕРМ0009 ТЕРМ.
+  ID:  f1e21161-852b-4775-ab91-703b91f0a26a
+  TIME: 3.01s
+  STATUS: OK
+
+--- RUS→ENG: с терминами (ABS, ALARP) ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Система ABS должна соответствовать принципу ALARP при проектировании.
+  HTTP: 200
+  OUT: eng_Latn system absolute upstream is based on the conform to, meet principle of практически целесообразный низкий уровень in projectIRотопление и вентиляцияAmerican Petroleum Institutei.
+  ID:  fc5d777c-d508-405c-91a5-19b8a7e32bde
+  TIME: 2.83s
+  STATUS: OK
+
+============================================================
+RESULTS: 7 passed, 0 failed, 19.84s total
+============================================================

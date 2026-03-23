@@ -1,0 +1,39 @@
+# ================= NLLB Translation Service Config =================
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+nllb:
+  model_path: "nllb_ct2"
+  device: "cuda"            # cuda or cpu
+  compute_type: "int8_float16"
+  batch_size: 8
+  max_batch_wait: 0.01      # seconds
+
+embeddings:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "cpu"             # keep on cpu to save GPU for NLLB
+  faiss_index_path: "index.faiss"
+  docs_path: "docs.txt"
+  top_k: 3
+
+dictionary:
+  source_path: "translation_dictionary.json"
+  dict_path: "dict.json"
+  max_term_length: 100
+
+# RAG refinement via LLM (optional, can be disabled)
+rag:
+  enabled: false            # set true to enable LLM post-refinement
+  provider: "ollama"        # "ollama" or "openai"
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "qwen2.5:3b"
+  openai:
+    base_url: "https://api.openai.com/v1"
+    api_key: ""             # or set OPENAI_API_KEY env var
+    model: "gpt-4o-mini"
+
+logging:
+  level: "INFO"

@@ -1,0 +1,82 @@
+Test run: 2026-03-23T13:38:26.501809
+Target: http://localhost:9000
+
+============================================================
+HEALTH CHECK
+============================================================
+  status: ok
+  nllb_device: cuda
+  rag_enabled: False
+  rag_provider: None
+  dictionary_terms: 45994
+  faiss_vectors: 3005
+
+============================================================
+TRANSLATION TESTS
+============================================================
+--- RUS→ENG: простое предложение ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Договор купли-продажи нефтепродуктов
+  HTTP: 200
+  OUT: Contract for the purchase and sale of petroleum products.
+  ID:  b13427f8-23b1-4046-bc39-62a4fa3d125f
+  TIME: 3.09s
+  STATUS: OK
+
+--- RUS→ENG: длинный текст ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Настоящий договор заключён между сторонами в целях обеспечения поставки оборудования для нефтегазовой отрасли. Все споры решаются в арбитражном суде города Астана.
+  HTTP: 200
+  OUT: This agreement is concluded between the parties to ensure the supply of equipment for the oil and gas industry.All disputes are settled in the Astana city arbitration court.
+  ID:  4a168a1a-4cfd-44c1-9529-6772c860b2ee
+  TIME: 3.23s
+  STATUS: OK
+
+--- ENG→RUS: simple sentence ---
+  SRC_LANG: eng_Latn → TGT_LANG: rus_Cyrl
+  IN:  The annual environmental report was submitted to the committee.
+  HTTP: 200
+  OUT: Ежегодный экологический отчет Waste activated sludge, представленный комитету.
+  ID:  81e28409-ec1e-4bbf-b9db-25a5a88bd602
+  TIME: 2.82s
+  STATUS: OK
+
+--- RUS→KAZ: простое предложение ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: kaz_Cyrl
+  IN:  Республика Казахстан является унитарным государством с президентской формой правления.
+  HTTP: 200
+  OUT: Қазақстан Республикасы президенттік басқару формасы бар бірыңғай мемлекет болып табылады.
+  ID:  a8d51c1f-8c6c-4f83-a97d-e7adacb83752
+  TIME: 2.72s
+  STATUS: OK
+
+--- KAZ→RUS: қарапайым сөйлем ---
+  SRC_LANG: kaz_Cyrl → TGT_LANG: rus_Cyrl
+  IN:  Қазақстан Республикасы тәуелсіз мемлекет болып табылады.
+  HTTP: 200
+  OUT: Республика Казахстан является независимым государством.
+  ID:  ae63f2ef-f3a8-45eb-bd89-00e806e312da
+  TIME: 2.58s
+  STATUS: OK
+
+--- ENG→KAZ: simple sentence ---
+  SRC_LANG: eng_Latn → TGT_LANG: kaz_Cyrl
+  IN:  The project aims to improve water supply in rural areas.
+  HTTP: 200
+  OUT: проект прикладная система управления происшествиями ауылдық жерлерде противопожарное водоснабжение-ді жақсарту үшін.
+  ID:  b12b0476-2f46-4139-bae3-eddb586404cd
+  TIME: 2.89s
+  STATUS: OK
+
+--- RUS→ENG: с терминами (ABS, ALARP) ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Система ABS должна соответствовать принципу ALARP при проектировании.
+  HTTP: 200
+  OUT: system absolute should be conform to, meet the практически целесообразный низкий уровень principle when designing.
+  ID:  7d4d7a93-33bc-40b7-a646-c256718668df
+  TIME: 3.02s
+  STATUS: OK
+
+============================================================
+RESULTS: 7 passed, 0 failed, 20.35s total
+============================================================
