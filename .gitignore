@@ -1,7 +1,53 @@
-./GlossariesProcessor/translation_dictionary*
-**/.vscode/
-./selected/*
+# ================= Python =================
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ================= IDE =================
+.vscode/
+.idea/
+
+# ================= NLLB =================
+# CTranslate2 model (huge binary)
+NLLB/nllb_ct2/
+
+# Generated data files
+NLLB/index.faiss
+NLLB/docs.txt
+NLLB/dict.json
+
+# Source documents (large, not code)
+NLLB/selected/
+NLLB/selected_originals/
+
+# Translation output
+NLLB/translated/
+NLLB/translated_NLLB/
+
+# Test logs
+NLLB/test_results_*.log
+NLLB/test_doc_results_*.log
+
+# Archives
+NLLB/translation.zip
+
+# Large dictionary JSON
+NLLB/translation_dictionary.json
+
+# API key in config — don't commit secrets
+# NLLB/config.yaml  # uncomment if you want to keep secrets out
+
+# ================= GlossariesProcessor =================
+GlossariesProcessor/translation_dictionary*.json
+GlossariesProcessor/glossaries/
+GlossariesProcessor/selected/
+
+# ================= TranslationRAG =================
 TranslationRAG/chroma_db/
 TranslationRAG/output/
-**/__pycache__/
-*.pyc
+TranslationRAG/selected/
+TranslationRAG/test_rus.docx
