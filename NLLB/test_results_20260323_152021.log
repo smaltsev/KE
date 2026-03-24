@@ -1,0 +1,164 @@
+Test run: 2026-03-23T15:20:21.683944
+Target: http://localhost:9000
+
+============================================================
+HEALTH CHECK
+============================================================
+  status: ok
+  nllb_device: cuda
+  rag_enabled: True
+  rag_provider: ollama
+  dictionary_terms: 45994
+  faiss_vectors: 3005
+
+============================================================
+TRANSLATION TESTS — /translate (NLLB only)
+============================================================
+--- RUS→ENG: простое предложение [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Договор купли-продажи нефтепродуктов
+  HTTP: 200
+  OUT: Contract for the purchase and sale of petroleum products.
+  REFINED: False
+  ID:  ec21b8f7-7605-4dac-bac1-08f72c01b8f5
+  TIME: 2.46s
+  STATUS: OK
+
+--- RUS→ENG: длинный текст [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Настоящий договор заключён между сторонами в целях обеспечения поставки оборудования для нефтегазовой отрасли. Все споры решаются в арбитражном суде города Астана.
+  HTTP: 200
+  OUT: This agreement is concluded between the parties to ensure the supply of equipment for the oil and gas industry.All disputes are settled in the Astana city arbitration court.
+  REFINED: False
+  ID:  63ec603c-df78-4f42-87b6-c8e168f20a62
+  TIME: 2.74s
+  STATUS: OK
+
+--- ENG→RUS: simple sentence [/translate] ---
+  SRC_LANG: eng_Latn → TGT_LANG: rus_Cyrl
+  IN:  The annual environmental report was submitted to the committee.
+  HTTP: 200
+  OUT: Ежегодный экологический отчет был представлен комитету.
+  REFINED: False
+  ID:  40e8d42a-57e4-4960-b8d8-5c8e3b7e18f8
+  TIME: 2.44s
+  STATUS: OK
+
+--- RUS→KAZ: простое предложение [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: kaz_Cyrl
+  IN:  Республика Казахстан является унитарным государством с президентской формой правления.
+  HTTP: 200
+  OUT: Қазақстан Республикасы президенттік басқару формасы бар бірыңғай мемлекет болып табылады.
+  REFINED: False
+  ID:  167c5c74-9d5f-49e4-9b24-2a52d13a6af0
+  TIME: 2.41s
+  STATUS: OK
+
+--- KAZ→RUS: қарапайым сөйлем [/translate] ---
+  SRC_LANG: kaz_Cyrl → TGT_LANG: rus_Cyrl
+  IN:  Қазақстан Республикасы тәуелсіз мемлекет болып табылады.
+  HTTP: 200
+  OUT: Республика Казахстан является независимым государством.
+  REFINED: False
+  ID:  94d63941-75a1-4b52-8b5b-455ad727a863
+  TIME: 2.46s
+  STATUS: OK
+
+--- ENG→KAZ: simple sentence [/translate] ---
+  SRC_LANG: eng_Latn → TGT_LANG: kaz_Cyrl
+  IN:  The project aims to improve water supply in rural areas.
+  HTTP: 200
+  OUT: Жобаның мақсаты - ауылдық жерлерде сумен қамтамасыз етуді жақсарту.
+  REFINED: False
+  ID:  b0dc7c14-4116-45a4-bc7f-5a0ebd6e41bc
+  TIME: 2.52s
+  STATUS: OK
+
+--- RUS→ENG: с терминами (ABS, ALARP) [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Система ABS должна соответствовать принципу ALARP при проектировании.
+  HTTP: 200
+  OUT: The ABS system must comply with the ALARP principle when designed.
+  REFINED: False
+  ID:  a40a4a9f-1d6a-484c-a9ee-5c1eb63a8c9e
+  TIME: 2.46s
+  STATUS: OK
+
+============================================================
+TRANSLATION TESTS — /translate/refined (NLLB + LLM)
+============================================================
+--- RUS→ENG: простое предложение [/translate/refined] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Договор купли-продажи нефтепродуктов
+  HTTP: 200
+  OUT: Contract for the sale and purchase of petroleum products.
+  REFINED: True
+  ID:  92c3be1e-5059-4dd8-9d87-623a197f4ee1
+  TIME: 3.25s
+  STATUS: OK
+
+--- RUS→ENG: длинный текст [/translate/refined] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Настоящий договор заключён между сторонами в целях обеспечения поставки оборудования для нефтегазовой отрасли. Все споры решаются в арбитражном суде города Астана.
+  HTTP: 200
+  OUT: This agreement is concluded between the parties to ensure the supply of equipment for the oil and gas industry. All disputes are settled in the Astana city arbitration court.
+  REFINED: True
+  ID:  121ff1d6-fd99-4fa6-b9fb-c927e5f8dbe2
+  TIME: 3.68s
+  STATUS: OK
+
+--- ENG→RUS: simple sentence [/translate/refined] ---
+  SRC_LANG: eng_Latn → TGT_LANG: rus_Cyrl
+  IN:  The annual environmental report was submitted to the committee.
+  HTTP: 200
+  OUT: Ежегодный отчет о природоохранимых вопросах был представлен комитету.
+  REFINED: True
+  ID:  71c50431-5fed-41b9-91f8-adbc8a3fceda
+  TIME: 3.32s
+  STATUS: OK
+
+--- RUS→KAZ: простое предложение [/translate/refined] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: kaz_Cyrl
+  IN:  Республика Казахстан является унитарным государством с президентской формой правления.
+  HTTP: 200
+  OUT: Қазақстан Республикасы президенттік басқару формасы бар унитардandy мемлекет болып табылады.
+  REFINED: True
+  ID:  a734bf49-ad89-476c-b9ef-613c77ecd1b1
+  TIME: 3.69s
+  STATUS: OK
+
+--- KAZ→RUS: қарапайым сөйлем [/translate/refined] ---
+  SRC_LANG: kaz_Cyrl → TGT_LANG: rus_Cyrl
+  IN:  Қазақстан Республикасы тәуелсіз мемлекет болып табылады.
+  HTTP: 200
+  OUT: Республика Казахстан является независимым государством.
+  REFINED: True
+  ID:  7ee548f7-eb03-4fe9-b0fd-a329d4a8a284
+  TIME: 3.29s
+  STATUS: OK
+
+--- ENG→KAZ: simple sentence [/translate/refined] ---
+  SRC_LANG: eng_Latn → TGT_LANG: kaz_Cyrl
+  IN:  The project aims to improve water supply in rural areas.
+  HTTP: 200
+  OUT: Проект түркестендіктен ауылдық жерлерде сумен қамтамасыз етуді жақсарту өнүктүретіледі.
+  REFINED: True
+  ID:  2d52787d-cc23-4011-a2ec-901743a4bd6c
+  TIME: 3.69s
+  STATUS: OK
+
+--- RUS→ENG: с терминами (ABS, ALARP) [/translate/refined] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Система ABS должна соответствовать принципу ALARP при проектировании.
+  HTTP: 200
+  OUT: The ABS system must conform to the practically low-risk acceptable level principle during design.
+  REFINED: True
+  ID:  0251559b-1804-44d7-94f7-e66833208676
+  TIME: 3.56s
+  STATUS: OK
+
+============================================================
+/translate:         7 passed, 0 failed
+/translate/refined: 7 passed, 0 failed
+Total time: 42.00s
+============================================================

@@ -2,7 +2,7 @@
 
 server:
   host: "0.0.0.0"
-  port: 8000
+  port: 9000
 
 nllb:
   model_path: "nllb_ct2"
@@ -25,15 +25,19 @@ dictionary:
 
 # RAG refinement via LLM (optional, can be disabled)
 rag:
-  enabled: false            # set true to enable LLM post-refinement
-  provider: "ollama"        # "ollama" or "openai"
+  enabled: true            # set true to enable LLM post-refinement
+  tiers:
+    skip_max_chars: 60     # segments shorter than this with no terms → skip LLM
+    ollama_max_terms: 3    # segments with ≤ this many terms (no kazakh) → ollama; more → openai
+    # kazakh always → openai (local models are bad at it)
+  max_concurrent_refine: 5 # parallel LLM requests for document refinement
   ollama:
     base_url: "http://localhost:11434"
     model: "qwen2.5:3b"
   openai:
-    base_url: "https://api.openai.com/v1"
-    api_key: ""             # or set OPENAI_API_KEY env var
-    model: "gpt-4o-mini"
+    base_url: "https://api.proxyapi.ru/openai/v1"
+    api_key: "sk-sKaHVp6if5cHfBFppJks9cCV0nGOBbAz"             # or set OPENAI_API_KEY env var
+    model: "gpt-5.4"
 
 logging:
   level: "INFO"

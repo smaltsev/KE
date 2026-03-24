@@ -1,0 +1,65 @@
+PESTEVAC Lyophilized live attenuated viral PPR strain Nig.75/1 vaccine for the immunization of sheep and goats against infection
+
+The process of making a decision is a process.
+
+
+(Pestevac production) 1-6
+
+1. Pharmaceutical development: Pestevac vaccine is a live attenuated viral lyophilized vaccine against PPR disease in sheep and goats. Active ingredient: The strain was selected based on its safety and efficacy. Inactive ingredients: A stabilizer is a component added to the mixture to prevent the deterioration or loss of the required properties. Trehalose, bacteriological peptone, and skimmed milk were added prior to lyophilization to improve storage stability.
+
+Dose: Each dose of the vaccine contains a sufficient amount of the virus. Method of administration: The vaccine is administered subcutaneously (preferably in the elbow region) and is safe for animals aged 2–3 months and older.
+
+The Pestevac vaccine was developed in accordance with the recommendations for the production of vaccines and diagnostic biologicals; Terrestrial Manual: OIE – World Organisation for Animal Health.
+
+
+(Pestevac production) 2 out of 6
+
+Description of the method of getting the finished product
+
+The manufacturing procedure is presented in tabular form as a sequence of numbered steps covering the aspects of production, process control procedures, and final product testing. All manufacturing stages are carried out under aseptic conditions in premises where measures are implemented to control contamination by other agents. Where applicable, sterile equipment and liquids are used. The homologous attenuated vaccine against NCD is produced in Vero cells.
+The original viral strain used for the homologous vaccine against PPR is the PPR 75/1 strain isolated in Nigeria in 1975. It is attenuated through passage in Vero cell cultures. For vaccine production, the strain is used at the 70th passage in Vero cells. It is stored in lyophilized form at -20 °C.
+When preparing the seed lot, it is important not to infect cells with an excessively high dose of the virus (a high multiplicity of infection), because this leads to the accumulation of defective particles in the viral suspension, which in turn results in a reduction in the titer of subsequent products. On the other hand, a very low level of infection (for example, 0.0001) increases the cultivation time.
+
+
+(Pestevac production) 3 out of 6
+
+
+1. Flowchart of the preparation and quality control method:
+
+
+(Pestevac production) 4 out of 6
+
+
+2.Description of the manufacturing process:
+
+a. Production conditions:
+
+The substances used in vaccine production are intended to maintain production cleanliness and protect the health of personnel. The production facilities are designed to prevent contamination from entering from the external environment. Any MTL used in production must be safe before it is discarded from the facility. If highly infectious microorganisms are released, the exhaust air must be treated to prevent the escape of infectious agents.
+Employees must observe safety rules and avoid contact with animals susceptible to contamination or infection after leaving the production room.
+
+
+b. Serial production:
+
+• Vaccine production is based on a seed lot system. Master seeds must be defined for each microorganism used in production to serve as the seed source for inoculating all production cultures. Working seeds and production seeds may be derived from the master seed material; typically, no more than five passages from the master seed material are permitted for repeated propagation of the final product.
+
+• Seed stock is prepared using a sterile culture medium for vaccine production. This liquid is mixed with Vero cells and incubated at 37°C. After 3–5 days, the infected tissue culture flasks show 70–80% CPE. The culture is frozen and thawed twice. The liquid is collected and stored at -20°C until lyophilized.
+
+All liquids must be tested for bacterial contamination before being dispensed for the large lyophilization batch. After the virus inactivation and titration results have been obtained, send the samples to the Quality Control Department. The virus suspension is mixed with the stabilizer in the required proportion so that the infectious vaccine titer meets the customer’s requirements.
+
+
+(Pestevac production) 5 out of 6
+
+
+c. operations for filling containers, lyophilization, and stoppering:
+
+The glass containers are washed twice, rinsed twice with purified water, and sterilized by dry heat at 180°C for 2 hours. The rubber stoppers are sterilized in an autoclave at 121°C and 15 psi for at least 15 minutes. After the sterilization cycle is complete, they are allowed to cool to room temperature.
+Fill the vials with the prepared vaccine under aseptic conditions, then fit the sterile rubber stoppers onto the glass vials, subject them to the lyophilization cycle, and then seal each vial with an aluminum cap. Samples are randomly taken for testing. The vials are kept in quarantine at temperatures from +2 °C to +8 °C.
+
+d. Ready product packaging:
+
+The vaccine batch is labeled after release from the quality control department.
+
+Secondary packaging materials (labels, cartons, and package inserts) are produced in accordance with the requirements. After labeling, the vials are packed into cartons together with the package inserts, and the cartons are placed into a common box. After packaging, the vaccine is stored at a temperature of 2°C to 8°C.
+
+
+(Pestevac production) 6 out of 6

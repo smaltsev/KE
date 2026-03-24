@@ -1,0 +1,104 @@
+Test run: 2026-03-23T15:11:27.681355
+Target: http://localhost:9000
+
+============================================================
+HEALTH CHECK
+============================================================
+  status: ok
+  nllb_device: cuda
+  rag_enabled: False
+  rag_provider: None
+  dictionary_terms: 45994
+  faiss_vectors: 3005
+
+============================================================
+TRANSLATION TESTS — /translate (NLLB only)
+============================================================
+--- RUS→ENG: простое предложение [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Договор купли-продажи нефтепродуктов
+  HTTP: 200
+  OUT: Contract for the purchase and sale of petroleum products.
+  REFINED: False
+  ID:  5f558f12-4ce3-43bf-b695-d4c72917fa59
+  TIME: 2.54s
+  STATUS: OK
+
+--- RUS→ENG: длинный текст [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Настоящий договор заключён между сторонами в целях обеспечения поставки оборудования для нефтегазовой отрасли. Все споры решаются в арбитражном суде города Астана.
+  HTTP: 200
+  OUT: This agreement is concluded between the parties to ensure the supply of equipment for the oil and gas industry.All disputes are settled in the Astana city arbitration court.
+  REFINED: False
+  ID:  c5cc3977-13de-47fd-9cbd-93d108397891
+  TIME: 2.71s
+  STATUS: OK
+
+--- ENG→RUS: simple sentence [/translate] ---
+  SRC_LANG: eng_Latn → TGT_LANG: rus_Cyrl
+  IN:  The annual environmental report was submitted to the committee.
+  HTTP: 200
+  OUT: Ежегодный экологический отчет был представлен комитету.
+  REFINED: False
+  ID:  ab4de952-f803-4cca-9451-fbc2b04df5ab
+  TIME: 2.49s
+  STATUS: OK
+
+--- RUS→KAZ: простое предложение [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: kaz_Cyrl
+  IN:  Республика Казахстан является унитарным государством с президентской формой правления.
+  HTTP: 200
+  OUT: Қазақстан Республикасы президенттік басқару формасы бар бірыңғай мемлекет болып табылады.
+  REFINED: False
+  ID:  2fea9a38-1023-4eee-b095-be4df0a0609a
+  TIME: 2.41s
+  STATUS: OK
+
+--- KAZ→RUS: қарапайым сөйлем [/translate] ---
+  SRC_LANG: kaz_Cyrl → TGT_LANG: rus_Cyrl
+  IN:  Қазақстан Республикасы тәуелсіз мемлекет болып табылады.
+  HTTP: 200
+  OUT: Республика Казахстан является независимым государством.
+  REFINED: False
+  ID:  71be22ff-0fcd-44f9-b3a1-5eda21a05e4c
+  TIME: 2.37s
+  STATUS: OK
+
+--- ENG→KAZ: simple sentence [/translate] ---
+  SRC_LANG: eng_Latn → TGT_LANG: kaz_Cyrl
+  IN:  The project aims to improve water supply in rural areas.
+  HTTP: 200
+  OUT: Жобаның мақсаты - ауылдық жерлерде сумен қамтамасыз етуді жақсарту.
+  REFINED: False
+  ID:  2b52312f-076c-4113-891f-940cdb51b1ab
+  TIME: 2.46s
+  STATUS: OK
+
+--- RUS→ENG: с терминами (ABS, ALARP) [/translate] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Система ABS должна соответствовать принципу ALARP при проектировании.
+  HTTP: 200
+  OUT: The ABS system must comply with the ALARP principle when designed.
+  REFINED: False
+  ID:  2cca202b-795f-47f3-ab93-4f9b34a9a927
+  TIME: 2.55s
+  STATUS: OK
+
+============================================================
+TRANSLATION TESTS — /translate/refined (NLLB + LLM)
+============================================================
+--- RUS→ENG: простое предложение [/translate/refined] ---
+  SRC_LANG: rus_Cyrl → TGT_LANG: eng_Latn
+  IN:  Договор купли-продажи нефтепродуктов
+  HTTP: 400
+  RESPONSE BODY: {"detail":"RAG refinement is disabled. Set rag.enabled=true in config.yaml"}
+  TIME: 2.07s
+  STATUS: FAIL
+
+  (RAG disabled — /translate/refined tests skipped)
+
+============================================================
+/translate:         7 passed, 0 failed
+/translate/refined: skipped (RAG disabled)
+Total time: 21.67s
+============================================================

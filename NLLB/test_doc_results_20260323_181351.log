@@ -1,0 +1,134 @@
+Test run: 2026-03-23T18:13:51.529827
+Target: http://localhost:9000
+Refine: True
+
+Service health:
+  status: ok
+  nllb_device: cuda
+  rag_enabled: True
+  rag_tiers: {'skip_max_chars': 60, 'ollama_max_terms': 3}
+  dictionary_terms: 45994
+  faiss_vectors: 3005
+
+============================================================
+Source: eng/ → targets: ['rus_Cyrl', 'kaz_Cyrl']
+============================================================
+
+--- !Руководство по проведению самооценки ОП докторантуры СПА РК_Eng.docx (188.5 KB) ---
+  → rus: 
+    OK (241.3s, 129614 chars)
+    Saved: translated\rus\!Руководство по проведению самооценки ОП докторантуры СПА РК_Eng_rus_refined.txt
+    Preview: Независимое агентство по аккредитации и номинальным / расчетным значениям  Инспекция и агентство были утверждены и вступили в силу постановлением дире...
+
+  → kaz: 
+    OK (229.4s, 112439 chars)
+    Saved: translated\kaz\!Руководство по проведению самооценки ОП докторантуры СПА РК_Eng_kaz_refined.txt
+    Preview: Тәуелсіз аккредиттеу және рейтинг агенттігі   Докторантураның білім беру бағдарламасын (медициналық және фармацевтикалық білім беру) өзін-өзі бағалау ...
+
+
+--- !Стандарты_и руководство_СА_докторантура2019 межд_Eng.docx (167.2 KB) ---
+  → rus: 
+    OK (166.3s, 80941 chars)
+    Saved: translated\rus\!Стандарты_и руководство_СА_докторантура2019 межд_Eng_rus_refined.txt
+    Preview: Независимое агентство по аккредитации и номинальному / расчетному значению  Основываясь на вышеуказанной документации, уточнение будет таким образом: ...
+
+  → kaz: 
+    OK (159.3s, 67235 chars)
+    Saved: translated\kaz\!Стандарты_и руководство_СА_докторантура2019 межд_Eng_kaz_refined.txt
+    Preview: Тәуелсіз аккредиттеу және рейтинг агенттігі   ШЕТЕЛДЕГІ МЕДИЦИНАЛЫҚ ЖӘНЕ ФАРМАЦЕВТИКАЛЫҚ БІЛІМ БЕРУДЕГІ ДОКТОРАНТУРА БАҒДАРЛАМАЛАРЫН ХАЛЫҚАРАЛЫҚ АККРЕ...
+
+
+--- (53309621)_(9)_[EBRD-Atyrau Energy Project] - Loan Agreement - ENG.DOCX (179.0 KB) ---
+  → rus: 
+    OK (268.8s, 134704 chars)
+    Saved: translated\rus\(53309621)_(9)_[EBRD-Atyrau Energy Project] - Loan Agreement - ENG_rus_refined.txt
+    Preview: (Срабатывание No 47478)  LOAN AGREEMENT Among SAGATENERGY LLP and FIRST MONTANA CAPITAL AG and MR SAGAT TUGELBAEV and EUROPEAN BANK FOR RECONSTRUCTION...
+
+  → kaz: 
+    OK (282.6s, 125339 chars)
+    Saved: translated\kaz\(53309621)_(9)_[EBRD-Atyrau Energy Project] - Loan Agreement - ENG_kaz_refined.txt
+    Preview: (Срабатывание № 47478)  Қарызды келісім-шарт   Араларында   «SAGATENERGY» ЖШС  және  ФЁРСТ МОНТАНА КАПИТАЛ АГ  және  Сагат Тугелбаев мырза  және  және...
+
+============================================================
+Source: kaz/ → targets: ['rus_Cyrl', 'eng_Latn']
+============================================================
+
+--- !Договор гарантии КТЖ _kaz  11 млрд 29 07 2019 - ЦУДФ.docx (47.3 KB) ---
+  → rus: 
+    OK (36.3s, 14221 chars)
+    Saved: translated\rus\!Договор гарантии КТЖ _kaz  11 млрд 29 07 2019 - ЦУДФ_rus_refined.txt
+    Preview: № 334 ДОГОВОР ГАРАНТИИ  Нур-Султан к. 30 июля 2019 года  Акционерное общество «Национальная компания «Қазақстан темір жолы», именуемое в дальнейшем «Г...
+
+  → eng: 
+    OK (34.9s, 15444 chars)
+    Saved: translated\eng\!Договор гарантии КТЖ _kaz  11 млрд 29 07 2019 - ЦУДФ_eng_refined.txt
+    Preview: GUARANTEE AGREEMENT No. 334  Nur-Sultan city 30 July 2019  Joint Stock Company National Company Kazakhstan Temir Zholy, hereinafter referred to as the...
+
+
+--- + 01 Pestevac conformity certificate_KAZ.DOCX (20.3 KB) ---
+  → rus: 
+    OK (6.9s, 566 chars)
+    Saved: translated\rus\+ 01 Pestevac conformity certificate_KAZ_rus_refined.txt
+    Preview: JOVAC ИДОРАН БИОИНДУСТРИЯ ОРТАЛЫҒЫ Справочный номер №123/2017 Дата: 23/05/2017   Pastevac Психологические сертификаты  JOVAC ИОРДАНСКИЙ ЦЕНТР БИОИНДУС...
+
+  → eng: 
+    OK (5.4s, 619 chars)
+    Saved: translated\eng\+ 01 Pestevac conformity certificate_KAZ_eng_refined.txt
+    Preview: JOVAC IDORAN BIO INDUSTRY CENTER Reference No. 123/2017 Date: 23/05/2017   Pastevac's psychic certificates are also available.  JOVAC Jordan Bio-Indus...
+
+
+--- + 03 Pestevac manufacturing processes_KAZ.DOCX (36.2 KB) ---
+  → rus: 
+    OK (17.4s, 5694 chars)
+    Saved: translated\rus\+ 03 Pestevac manufacturing processes_KAZ_rus_refined.txt
+    Preview: PESTEVAC Лиофилизированная живая аттенуированная вирусная вакцина из штамма Nig.75/1 вируса чумы мелких жвачных (ЧМЖ) для иммунизации овец и коз проти...
+
+  → eng: 
+    OK (25.3s, 5488 chars)
+    Saved: translated\eng\+ 03 Pestevac manufacturing processes_KAZ_eng_refined.txt
+    Preview: PESTEVAC Lyophilized live attenuated viral PPR strain Nig.75/1 vaccine for the immunization of sheep and goats against infection  The process of makin...
+
+============================================================
+Source: rus/ → targets: ['eng_Latn', 'kaz_Cyrl']
+============================================================
+
+--- ! 03.07.2021_СВОД_РЕЗЮМЕ+ОТЧЕТ ДСД_ВСЕ НАПРАВ_РУСС_ФИНИШ +коррек.обсужд.+Я+ШБ+Мирас_перевод.docx (258.6 KB) ---
+  → eng: 
+    OK (141.4s, 39771 chars)
+    Saved: translated\eng\! 03.07.2021_СВОД_РЕЗЮМЕ+ОТЧЕТ ДСД_ВСЕ НАПРАВ_РУСС_ФИНИШ +коррек.обсужд.+Я+ШБ+Мирас_перевод_eng_refined.txt
+    Preview: Executive Summary  Swodnoе резюме  Honored President Katsu,  We hereby inform you that the Department of Internal Audit conducted an audit of the acti...
+
+  → kaz: 
+    OK (85.4s, 36883 chars)
+    Saved: translated\kaz\! 03.07.2021_СВОД_РЕЗЮМЕ+ОТЧЕТ ДСД_ВСЕ НАПРАВ_РУСС_ФИНИШ +коррек.обсужд.+Я+ШБ+Мирас_перевод_kaz_refined.txt
+    Preview: Сводное резюме  Құрметті Президент Катсу,  Осы арқылы Сізге Ішкі аудит департаменті бұрынғы Студенттік істер жөніндегі департаменттің өз бағыттары бой...
+
+
+--- ! ПР на Правление КМГ_(и о  дир  КазГПЗ) рус (с замечаниями) (003).docx (25.4 KB) ---
+  → eng: 
+    OK (11.8s, 2094 chars)
+    Saved: translated\eng\! ПР на Правление КМГ_(и о  дир  КазГПЗ) рус (с замечаниями) (003)_eng_refined.txt
+    Preview: ЖОБА  KazMunayGazNKJ Decision of the Board of Directors  About the appointment of the director of the LLC for the Kazakh Gas Processing Plant, the dir...
+
+  → kaz: 
+    OK (8.9s, 1331 chars)
+    Saved: translated\kaz\! ПР на Правление КМГ_(и о  дир  КазГПЗ) рус (с замечаниями) (003)_kaz_refined.txt
+    Preview: ЖАББЫРЫҚТЫҢ ЖАБЫРЫ.  ҚазМұнайГаз ҰК АҚ Басқармасының шешімі  «Қазақ газ өңдеу зауыты» ЖШС директорының міндеттерін атқаруды жүктеу туралы  Ұсынылған м...
+
+
+--- ! ПР на Правление КМГ_(и.о. дир. КазГПЗ) рус (с замечаниями) (003).docx (22.2 KB) ---
+  → eng: 
+    OK (13.3s, 2824 chars)
+    Saved: translated\eng\! ПР на Правление КМГ_(и.о. дир. КазГПЗ) рус (с замечаниями) (003)_eng_refined.txt
+    Preview: PROJECT  The Fourth Amendment Agreement was signed by duly authorized representatives of each Party on the date and year noted above. Signed on behalf...
+
+  → kaz: 
+    OK (7.6s, 1347 chars)
+    Saved: translated\kaz\! ПР на Правление КМГ_(и.о. дир. КазГПЗ) рус (с замечаниями) (003)_kaz_refined.txt
+    Preview: ЖОБА  ҰК АҚ Басқармасының шешімі КазМунайГаз  «Қазақ separation plant» ЖШС директорының міндеттерін атқаруды жүктеу туралы  Ұсынылған материалдарды қа...
+
+
+============================================================
+RESULTS: 9 passed, 0 failed, 1742.5s total
+Translations saved to: translated/
+============================================================

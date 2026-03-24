@@ -1,0 +1,92 @@
+Test run: 2026-03-23T15:33:09.813597
+Target: http://localhost:9000
+Refine: False
+
+Service health:
+  status: ok
+  nllb_device: cuda
+  rag_enabled: True
+  rag_provider: openai
+  dictionary_terms: 45994
+  faiss_vectors: 3005
+
+============================================================
+Source: eng/ → targets: ['rus_Cyrl']
+============================================================
+
+--- !Руководство по проведению самооценки ОП докторантуры СПА РК_Eng.docx (188.5 KB) ---
+  → rus: 
+    OK (273.9s, 102078 chars)
+    Saved: translated\rus\!Руководство по проведению самооценки ОП докторантуры СПА РК_Eng_rus.txt
+    Preview: Независимый агентство по аккредитации и рейтингу           ГИДИ для самооценки докторской программы (медицинское и фармацевтическое образование) (Респ...
+
+
+--- !Стандарты_и руководство_СА_докторантура2019 межд_Eng.docx (167.2 KB) ---
+  → rus: 
+    OK (180.9s, 61897 chars)
+    Saved: translated\rus\!Стандарты_и руководство_СА_докторантура2019 межд_Eng_rus.txt
+    Preview: Независимый агентство по аккредитации и рейтингу          СТАНДАРДЫ И ПРАВЛИНЫ К Международной Аккредитации Докторских Программ В Медицинском И Фармац...
+
+
+--- (53309621)_(9)_[EBRD-Atyrau Energy Project] - Loan Agreement - ENG.DOCX (179.0 KB) ---
+  → rus: 
+    FAIL (302.1s)
+    ERROR: timed out
+Traceback (most recent call last):
+  File "C:\Users\serge\miniconda3\envs\nllb\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\serge\miniconda3\envs\nllb\Lib\site-packages\httpx\_transports\default.py", line 250, in ha
+
+============================================================
+Source: kaz/ → targets: ['rus_Cyrl']
+============================================================
+
+--- !Договор гарантии КТЖ _kaz  11 млрд 29 07 2019 - ЦУДФ.docx (47.3 KB) ---
+  → rus: 
+    OK (72.5s, 12949 chars)
+    Saved: translated\rus\!Договор гарантии КТЖ _kaz  11 млрд 29 07 2019 - ЦУДФ_rus.txt
+    Preview: No 334 КЕПИЛДИЧЕСКИЙ ШАРТИ  Нур-Султан к. 30 июля 2019 года.  Национальная компания "Казахстанский железный путь" (далее - акционерное общество), в ли...
+
+
+--- + 01 Pestevac conformity certificate_KAZ.DOCX (20.3 KB) ---
+  → rus: 
+    OK (6.9s, 828 chars)
+    Saved: translated\rus\+ 01 Pestevac conformity certificate_KAZ_rus.txt
+    Preview: JOVAC ИДОРАН БИО-ИНДУСТРИЯ ОРТАЛЬНЫЙ СТРАНИЙ СОГЛАСОВАНИЕ СОГЛАСОВАНИЕ СОГЛАСОВАНИЕ СОГЛАСОВАНИЕ СОГЛАСОВАНИЕ СОГЛАСОВАНИЕ СОГЛАСОВАНИЕ СОГЛАСОВАНИЕ С...
+
+
+--- + 03 Pestevac manufacturing processes_KAZ.DOCX (36.2 KB) ---
+  → rus: 
+    OK (19.8s, 5441 chars)
+    Saved: translated\rus\+ 03 Pestevac manufacturing processes_KAZ_rus.txt
+    Preview:    PESTEVAC Лиофилизованная живая атенуированная вирусная инфекционная инфекция легкого лихорадки (ЛИВ) штамма Nig.75/1 вакцина Лиофилизованная живая ...
+
+============================================================
+Source: rus/ → targets: ['eng_Latn']
+============================================================
+
+--- ! 03.07.2021_СВОД_РЕЗЮМЕ+ОТЧЕТ ДСД_ВСЕ НАПРАВ_РУСС_ФИНИШ +коррек.обсужд.+Я+ШБ+Мирас_перевод.docx (258.6 KB) ---
+  → eng: 
+    OK (90.1s, 36235 chars)
+    Saved: translated\eng\! 03.07.2021_СВОД_РЕЗЮМЕ+ОТЧЕТ ДСД_ВСЕ НАПРАВ_РУСС_ФИНИШ +коррек.обсужд.+Я+ШБ+Мирас_перевод_eng.txt
+    Preview:  An executive summary is provided.  Honored President Katsu,  We hereby inform you that the Department of Internal Audit has conducted an audit of the...
+
+
+--- ! ПР на Правление КМГ_(и о  дир  КазГПЗ) рус (с замечаниями) (003).docx (25.4 KB) ---
+  → eng: 
+    OK (8.4s, 2119 chars)
+    Saved: translated\eng\! ПР на Правление КМГ_(и о  дир  КазГПЗ) рус (с замечаниями) (003)_eng.txt
+    Preview: The job is a job.  KazMunayGazNKJ Decision of the Board of Directors  Kazakh Gas Processing Plant  About the appointment of the Director of the LLC to...
+
+
+--- ! ПР на Правление КМГ_(и.о. дир. КазГПЗ) рус (с замечаниями) (003).docx (22.2 KB) ---
+  → eng: 
+    OK (6.5s, 1329 chars)
+    Saved: translated\eng\! ПР на Правление КМГ_(и.о. дир. КазГПЗ) рус (с замечаниями) (003)_eng.txt
+    Preview: The project is projected.  The decision of the Board of Directors of JSC NK KazMunayGaz  On the assignment of the duties of the Director of the Kazakh...
+
+
+============================================================
+RESULTS: 8 passed, 1 failed, 961.1s total
+Translations saved to: translated/
+============================================================
